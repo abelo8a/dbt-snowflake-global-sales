@@ -45,8 +45,9 @@ jobs:
                 threads: 4
           EOF
 
-      - name: 5. Verificar conexión (dbt debug) y ejecutar modelos + tests (dbt build)
+      - name: 5. Ejecutar dbt debug, snapshots y dbt build
         working-directory: ./global_sales_dbt
         run: |
           dbt debug
+          dbt snapshot
           dbt build

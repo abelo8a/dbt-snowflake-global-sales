@@ -4,8 +4,11 @@ sources:
   - name: bronze_sales
     database: DB_GLOBAL_SALES
     schema: BRONZE
-    description: "Capa cruda (Bronze) alimentada desde archivos CSV en Internal Stage."
+    description: "Capa cruda (Bronze) alimentada desde archivos CSV y maestros en Snowflake."
     tables:
       - name: raw_ventas_global
         identifier: RAW_VENTAS_GLOBAL
-        description: "Registros crudos de ventas globales (Day 1 y Day 2)."
+        description: "Registros crudos de ventas globales."
+      - name: raw_clientes
+        identifier: RAW_CLIENTES
+        description: "Tabla maestra de clientes con atributos cambiantes (Ciudad, Tier)."
