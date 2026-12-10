@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bronze_sales
+    database: DB_GLOBAL_SALES
+    schema: BRONZE
+    description: "Capa cruda (Bronze) alimentada desde archivos CSV en Internal Stage."
+    tables:
+      - name: raw_ventas_global
+        identifier: RAW_VENTAS_GLOBAL
+        description: "Registros crudos de ventas globales (Day 1 y Day 2)."

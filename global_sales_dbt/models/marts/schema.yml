@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_ventas_globales
+    description: "Tabla de hechos limpia con todas las órdenes globales."
+    columns:
+      - name: id_venta
+        data_tests:
+          - unique
+          - not_null
+      - name: pais
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['USA', 'Japan', 'Mexico', 'Spain']
+      - name: estado_orden
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Venta Efectiva', 'Cancelada', 'No Venta / Prospecto']
+
+  - name: mart_kpis_financieros_pais
+    description: "Resumen financiero ejecutivo por región y país."
+    columns:
+      - name: pais
+        data_tests:
+          - unique
+          - not_null
