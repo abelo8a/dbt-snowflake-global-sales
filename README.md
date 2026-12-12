@@ -115,13 +115,22 @@ dbt docs generate
 dbt docs serve
 ```
 
-   ```
-
 ---
 
 ## 🇲🇽 Español
 
 Proyecto de Ingeniería Analítica (*Analytics Engineering*) implementado con **dbt Core**, **Snowflake** y **GitHub Actions (CI/CD)** para transformar datos crudos de ventas globales (`DB_GLOBAL_SALES.BRONZE`) en modelos dimensionales incrementales, probados y documentados en ambientes aislados (`DBT_DEV` y `DBT_PROD`).
+
+### 🛠️ Stack Tecnológico y Mejores Prácticas Aplicadas
+
+* **Framework de Transformación:** dbt Core (`v1.13`) + adaptador `dbt-snowflake`
+* **Cloud Data Warehouse:** Snowflake (Warehouse FinOps `XSMALL`)
+* **Automatización CI/CD:** Flujo de trabajo con **GitHub Actions** ejecutado automáticamente en cada `push` o `PR` hacia `main`, autenticándose dinámicamente mediante GitHub Secrets encriptados para desplegar y probar modelos en `DB_GLOBAL_SALES.DBT_PROD`
+* **Modelado Modular:** Separación entre `staging` (vistas ligeras de limpieza) y `marts` (tablas físicas listas para negocio)
+* **Procesamiento Incremental:** Configurado con `materialized='incremental'`, `unique_key='id_venta'` e `incremental_strategy='merge'` para procesar únicamente los registros recién ingestados
+* **Calidad de Datos Automatizada (`data_tests`):** Pruebas de esquema integradas (`unique`, `not_null`, `accepted_values`) que validan la remediación de países (`'pais'` -> `'Japan'`) y los estados del ciclo de vida de las órdenes
+* **Documentación y Linaje:** Catálogo de datos autogenerado y grafo interactivo (DAG) mediante `dbt docs generate`
+
 
 ### 🏗️ Linaje de Datos y Arquitectura CI/CD
 
