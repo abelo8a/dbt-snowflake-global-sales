@@ -61,27 +61,60 @@ dbt-snowflake-global-sales/
             └── schema.yml                   # Automated data quality tests & documentation
 ```
 
-### 🚀 How to Run Locally
+## 🚀 How to Run Locally / Cómo Ejecutarlo Localmente
 
-1. Create and activate a Python 3.12 virtual environment and install dependencies:
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate  # On Linux/macOS: source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-2. Configure your Snowflake credentials in `~/.dbt/profiles.yml` pointing to `DB_GLOBAL_SALES` (`DBT_DEV` schema) and validate with:
-   ```bash
-   cd global_sales_dbt
-   dbt debug
-   ```
-3. Run models and automated quality tests:
-   ```bash
-   dbt build
-   ```
-4. Generate and explore the interactive lineage graph:
-   ```bash
-   dbt docs generate
-   dbt docs serve
+### 1. Virtual Environment & Dependencies / Entorno Virtual y Dependencias
+Navigate to the repository root folder (`dbt-snowflake-global-sales/`, where `requirements.txt` is located), create and activate a Python 3.12 virtual environment, and install dependencies:
+Posiciónate en la carpeta raíz del repositorio (`dbt-snowflake-global-sales/`, donde se encuentra `requirements.txt`), crea y activa un entorno virtual de Python 3.12 e instala las dependencias:
+
+```bash
+cd dbt-snowflake-global-sales
+
+python -m venv venv
+
+# Windows (Git Bash / PowerShell)
+source venv/Scripts/activate       # Git Bash
+# .\venv\Scripts\Activate.ps1      # PowerShell
+
+# Linux / macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Snowflake Connection & Packages / Conexión a Snowflake y Paquetes
+Configure your Snowflake credentials in `~/.dbt/profiles.yml` pointing to `DB_GLOBAL_SALES` (`DBT_DEV` schema), navigate to the dbt project folder (`global_sales_dbt/`), install packages, and validate the connection:
+Configura tus credenciales de Snowflake en `~/.dbt/profiles.yml` apuntando a `DB_GLOBAL_SALES` (esquema `DBT_DEV`), entra a la subcarpeta del proyecto dbt (`global_sales_dbt/`), instala paquetes y valida la conexión:
+
+```bash
+cd global_sales_dbt
+dbt deps
+dbt debug
+```
+
+### 3. Run Models & Automated Quality Tests / Ejecutar Modelos y Pruebas de Calidad
+Execute the full pipeline (models, snapshots, and tests) in dependency order:
+Ejecuta el pipeline completo (modelos, snapshots y pruebas) en orden de dependencia:
+
+```bash
+# Recommended: Runs models, snapshots, and tests together / Ejecuta todo en orden
+dbt build
+
+# Or run separately / O ejecuta por separado:
+dbt run       # Builds Staging & Marts models in Snowflake / Construye los modelos
+dbt snapshot  # Executes SCD Type 2 historical snapshots / Ejecuta snapshots históricos
+dbt test      # Executes schema & data quality tests / Ejecuta pruebas de calidad
+```
+
+### 4. Generate & Explore Documentation / Generar y Explorar Documentación
+Build the interactive lineage graph (DAG) and open it in your browser:
+Genera el grafo de linaje interactivo (DAG) y ábrelo en tu navegador:
+
+```bash
+dbt docs generate
+dbt docs serve
+```
+
    ```
 
 ---
@@ -104,25 +137,55 @@ Proyecto de Ingeniería Analítica (*Analytics Engineering*) implementado con **
 * **Calidad de Datos Automatizada (`data_tests`):** Pruebas declarativas (`unique`, `not_null`, `accepted_values`) validando la corrección de países (`'pais'` -> `'Japan'`) y estados de orden
 * **Documentación y Linaje:** Catálogo autogenerado y grafo de dependencias interactivo mediante `dbt docs generate`
 
-### 🚀 Cómo Ejecutarlo Localmente
 
-1. Crea y activa un entorno virtual en Python 3.12 e instala las dependencias:
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate  # En Linux/macOS: source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-2. Configura tus credenciales de Snowflake en `~/.dbt/profiles.yml` apuntando a `DB_GLOBAL_SALES` (esquema `DBT_DEV`) y valida la conexión:
-   ```bash
-   cd global_sales_dbt
-   dbt debug
-   ```
-3. Ejecuta los modelos y las pruebas de calidad automatizadas:
-   ```bash
-   dbt build
-   ```
-4. Genera y explora el grafo de linaje interactivo en tu navegador:
-   ```bash
-   dbt docs generate
-   dbt docs serve
+## 🚀 Cómo Ejecutarlo Localmente
+
+### 1. Entorno Virtual y Dependencias
+Posiciónate en la carpeta raíz del repositorio (`dbt-snowflake-global-sales/`, donde se encuentra `requirements.txt`), crea y activa un entorno virtual de Python 3.12 e instala las dependencias:
+
+```bash
+cd dbt-snowflake-global-sales
+
+python -m venv venv
+
+# Windows (Git Bash / PowerShell)
+source venv/Scripts/activate       # Git Bash
+# .\venv\Scripts\Activate.ps1      # PowerShell
+
+# Linux / macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Conexión a Snowflake y Paquetes
+Configura tus credenciales de Snowflake en `~/.dbt/profiles.yml` apuntando a `DB_GLOBAL_SALES` (esquema `DBT_DEV`), entra a la subcarpeta del proyecto dbt (`global_sales_dbt/`), instala los paquetes y valida la conexión:
+
+```bash
+cd global_sales_dbt
+dbt deps
+dbt debug
+```
+
+### 3. Ejecutar Modelos y Pruebas de Calidad
+Ejecuta el pipeline completo (modelos, snapshots y pruebas) en orden de dependencia:
+
+```bash
+# Recomendado: Ejecuta modelos, snapshots y tests juntos en orden
+dbt build
+
+# O ejecuta cada paso por separado:
+dbt run       # Construye los modelos Staging y Marts en Snowflake
+dbt snapshot  # Ejecuta snapshots históricos (SCD Tipo 2)
+dbt test      # Ejecuta pruebas de esquema y calidad de datos
+```
+
+### 4. Generar y Explorar la Documentación
+Genera el grafo de linaje interactivo (DAG) y ábrelo en tu navegador:
+
+```bash
+dbt docs generate
+dbt docs serve
+```
+
    ```
